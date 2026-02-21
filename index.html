@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>DOREI HUB - RADWIMPS PLAYER</title>
+    <style>
+        body { background: #000; color: #00d2ff; font-family: 'Consolas', monospace; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        #header { padding: 20px; border-bottom: 2px solid #0044aa; background: #050505; display: flex; gap: 10px; align-items: center; }
+        h1 { font-size: 18px; margin: 0; color: #00ffcc; }
+        input { flex: 1; background: #111; border: 1px solid #0044aa; color: #fff; padding: 10px; outline: none; }
+        button { background: #0044aa; border: none; color: #fff; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+        #player-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #001 0%, #000 100%); }
+        iframe { border: 2px solid #0044aa; box-shadow: 0 0 30px #0044aa; width: 85%; height: 70%; }
+        #status { margin-top: 15px; color: #00ff88; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <h1>RAD PLAYER</h1>
+        <input type="text" id="musicQuery" value="RADWIMPS" placeholder="曲名を入力...">
+        <button onclick="playMusic()">再生</button>
+    </div>
+
+    <div id="player-container">
+        <div id="player">
+            <p style="color: #444;">「再生」を押すとRADWIMPSが流れます</p>
+        </div>
+        <div id="status">Status: Ready to rock</div>
+    </div>
+
+    <script>
+        function playMusic() {
+            const query = document.getElementById('musicQuery').value;
+            const playerDiv = document.getElementById('player');
+            const status = document.getElementById('status');
+            
+            status.innerText = "Status: Loading " + query + "...";
+
+            // YouTubeの埋め込み機能を使って広告を最小化
+            // プレイリスト形式で検索結果を表示することで広告を回避しやすくする
+            const embedUrl = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}&autoplay=1&rel=0`;
+            
+            playerDiv.innerHTML = `<iframe src="${embedUrl}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            
+            status.innerText = "Status: Now Playing " + query;
+        }
+    </script>
+</body>
+</html>
